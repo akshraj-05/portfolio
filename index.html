@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akshraj Chavda · Backend & AI Engineer</title>
+<meta name="description" content="Backend and AI engineer: Temporal workflows, data pipelines and multi-agent systems in production. 18 merged pull requests across Elastic open-source repositories.">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Akshraj Chavda · Backend & AI Engineer">
+<meta property="og:description" content="I build production-grade AI systems and the backend that powers them. 18 merged pull requests in Elastic open source.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Akshraj Chavda · Backend & AI Engineer">
+<meta name="twitter:description" content="I build production-grade AI systems and the backend that powers them.">
+<meta name="twitter:image" content="og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+[data-theme=light]{--bg:#FAFAF7;--bg2:#F3F2EE;--ink:#17171C;--muted:#5A5A66;--line:rgba(23,23,28,.10);--card:rgba(255,255,255,.84);--solid:#FFFFFF;--dot:rgba(23,23,28,.12);--accent:#4F46E5;--glow:rgba(79,70,229,.10);--ringfill:rgba(79,70,229,.08);--chip:rgba(23,23,28,.045);--shadow:0 40px 80px -40px rgba(23,23,28,.25);--ok:#15803D}
+[data-theme=dark]{--bg:#0B0B0F;--bg2:#101016;--ink:#EDEDF2;--muted:#A1A1AD;--line:rgba(255,255,255,.10);--card:rgba(22,22,28,.80);--solid:#16161C;--dot:rgba(255,255,255,.10);--accent:#8B93FF;--glow:rgba(139,147,255,.16);--ringfill:rgba(139,147,255,.12);--chip:rgba(255,255,255,.05);--shadow:0 40px 80px -40px rgba(0,0,0,.7);--ok:#4ADE80}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Geist',Inter,system-ui,sans-serif;transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+.mono{font-family:'Geist Mono',monospace}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+section{position:relative}
+.sec{padding:110px 0}
+.sec.alt{background:var(--bg2);transition:background .4s}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h2{margin:12px 0 0;font-size:clamp(30px,3.4vw,46px);line-height:1.08;letter-spacing:-.035em;font-weight:600}
+.lead{margin:14px 0 0;max-width:640px;font-size:17px;line-height:1.6;color:var(--muted)}
+.ico{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:20;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+nav.scrolled{background:color-mix(in srgb,var(--bg) 74%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600}
+.logo span:first-child{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--bg);font-size:13px}
+.navlinks{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.navlinks a.active{color:var(--ink)}
+.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s,color .25s}.ul:hover,.ul.active{background-size:100% 1px}
+.tools{display:flex;align-items:center;gap:10px}
+.iconbtn{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px;border-radius:12px;font-weight:500;font-size:15px;border:1px solid var(--line);background:var(--card);transition:transform .3s cubic-bezier(.2,.7,.2,1),background .25s,color .25s,border-color .25s}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:transparent}
+.btn.sm{height:40px;padding:0 14px;font-size:14px;border-radius:10px}
+.btn:hover{border-color:var(--accent)}
+.btn .arr{transition:transform .25s}.btn:hover .arr{transform:translateX(4px)}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:104px 0 70px;overflow:hidden}
+.bgA{position:absolute;inset:0;pointer-events:none}
+.bgA .base{position:absolute;inset:0;background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:26px 26px}
+.bgA .lit{position:absolute;inset:0;background-image:radial-gradient(var(--accent) 1.5px,transparent 1.8px);background-size:26px 26px;-webkit-mask-image:radial-gradient(300px circle at var(--mx,30%) var(--my,35%),#000,transparent 70%);mask-image:radial-gradient(300px circle at var(--mx,30%) var(--my,35%),#000,transparent 70%)}
+.bgA .fadeout{position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(transparent,var(--bg))}
+.grid2{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--muted)}
+.pulse{width:8px;height:8px;border-radius:50%;background:#16A34A;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+h1{margin:0;font-size:clamp(38px,min(4.3vw,7.2vh),62px);line-height:1.04;letter-spacing:-.04em;font-weight:600}
+.word{display:inline-block;margin-right:.24em;opacity:0;transform:translateY(22px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.fade{opacity:0;transform:translateY(14px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.role{margin:20px 0 0;font-size:17px;color:var(--accent);min-height:26px}
+.role .p{color:var(--muted)}
+.caret{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.summary{margin:14px 0 0;max-width:560px;font-size:17px;line-height:1.6;color:var(--muted)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px}
+.socials{display:flex;gap:2px;color:var(--muted)}
+.socials a{display:grid;place-items:center;width:44px;height:44px;transition:transform .25s,color .25s}.socials a:hover{transform:translateY(-3px);color:var(--ink)}
+
+/* tilt cards */
+.tiltwrap{perspective:1300px}
+.tilt{position:relative;transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.panel{position:relative;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);overflow:hidden;backdrop-filter:blur(10px)}
+.glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.30),transparent 60%);opacity:0;transition:opacity .3s}
+.tilt.hot .glare{opacity:1}
+[data-theme=dark] .glare{background:radial-gradient(420px circle at var(--gx,50%) var(--gy,0%),rgba(139,147,255,.14),transparent 60%)}
+.float{position:absolute;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--solid);box-shadow:var(--shadow);font-size:12px;color:var(--muted);white-space:nowrap}
+.float b{display:block;font-family:'Geist Mono',monospace;font-size:16px;color:var(--ink);font-weight:500}
+.bob{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{translate:0 -8px}}
+
+/* highlight card */
+.hl-top{display:flex;align-items:center;gap:10px;padding:16px 22px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hl-top .tag{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--glow);color:var(--accent);letter-spacing:.04em;text-transform:none;font-size:12px}
+.hl-num{display:flex;align-items:baseline;gap:14px;padding:22px 22px 6px}
+.hl-num b{font-family:'Geist Mono',monospace;font-size:72px;font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--accent)}
+.hl-num span{font-size:17px;line-height:1.35;color:var(--ink);font-weight:500}
+.bars{display:flex;flex-direction:column;gap:10px;padding:14px 22px 6px}
+.barrow{display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.barrow i{display:block;height:8px;border-radius:99px;background:var(--chip);overflow:hidden}
+.barrow i em{display:block;height:100%;width:0;border-radius:99px;background:var(--accent);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.barrow b{font-family:'Geist Mono',monospace;font-weight:500;color:var(--ink);text-align:right}
+.facts{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px}
+.fact{display:flex;gap:12px;align-items:flex-start;padding:10px 8px;border-radius:12px;font-size:14px;line-height:1.45;transition:background .25s}
+.fact:hover{background:var(--chip)}
+.fact svg{flex:none;margin-top:1px;color:var(--accent)}
+.fact small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.hl-foot{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.hl-foot a{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:500}
+.glance{display:flex;flex-direction:column;padding:8px}
+.gl{position:relative;display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:14px;border:0;border-radius:14px;background:transparent;transition:background .3s}
+.gl:hover,.gl.hot{background:var(--chip)}
+.gl .gi{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--chip);color:var(--muted);transition:background .3s,color .3s}
+.gl.hot .gi,.gl:hover .gi{background:var(--glow);color:var(--accent)}
+.gl strong{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.gl small{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:var(--muted)}
+.gl .tagline{display:block;margin-top:6px;font-family:'Geist Mono',monospace;font-size:12px;color:var(--accent)}
+.gl .go{margin-left:auto;align-self:center;color:var(--muted);opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+.gl:hover .go,.gl.hot .go{opacity:1;transform:none}
+.gl .bar{position:absolute;left:14px;right:14px;bottom:0;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.gl.hot .bar{animation:prog 2.6s linear forwards}
+
+/* impact */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.stat{position:relative;overflow:hidden;padding:22px;border-radius:16px;border:1px solid var(--line);background:var(--card);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.stat:hover{transform:translateY(-4px)}
+.stat::before,.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--cx,50%) var(--cy,50%),var(--glow),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.stat:hover::before,.card:hover::before{opacity:1}
+.stat b{position:relative;display:block;font-family:'Geist Mono',monospace;font-size:32px;font-weight:500;letter-spacing:-.03em}
+.stat span{position:relative;display:block;margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)}
+
+/* experience */
+.job{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px;font-size:15px;color:var(--muted)}
+.job .co{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);font-size:18px}
+.job .co span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--glow);color:var(--accent)}
+.xp-note{margin:14px 0 0;max-width:720px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.xp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;margin-top:40px;align-items:stretch}
+.tabs{position:relative;flex:1;display:flex;flex-direction:column;gap:10px}
+.xpl{display:flex;flex-direction:column;gap:10px}
+.tabs .tab{flex:1 1 auto;align-items:center}
+.tab .td{display:block;margin-top:4px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.xstack{padding:16px 18px;border-radius:16px;border:1px dashed var(--line);background:transparent}
+.xstack .lbl{font-family:'Geist Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.xstack .chips{margin-top:10px;gap:6px}.xstack .chip{font-size:12px;padding:5px 10px}
+.xpanel .panel{height:100%;display:flex;flex-direction:column}.xp-body{flex:1}
+.tab{position:relative;display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);transition:border-color .3s,transform .3s cubic-bezier(.2,.7,.2,1),background .3s}
+.tab:hover{transform:translateX(4px)}
+.tab[aria-selected=true]{border-color:var(--accent);background:var(--solid)}
+.tab .ti{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--chip);color:var(--muted);transition:background .3s,color .3s}
+.tab[aria-selected=true] .ti{background:var(--glow);color:var(--accent)}
+.tab strong{display:block;font-size:15.5px;font-weight:600}
+.tab small{display:block;margin-top:4px;font-family:'Geist Mono',monospace;font-size:12.5px;color:var(--accent)}
+.tab .prog{position:absolute;left:18px;right:18px;bottom:0;height:2px;border-radius:2px;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.tab[aria-selected=true] .prog{animation:prog 9s linear forwards}
+.xp.paused .tab .prog{animation-play-state:paused}
+@keyframes prog{to{transform:scaleX(1)}}
+.xpanel{display:flex;flex-direction:column}
+.xpanel .panel{padding:0}
+.xp-vis{min-height:340px;padding:22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;background:radial-gradient(var(--dot) 1px,transparent 1.2px) 0 0/22px 22px}
+.xp-body{padding:20px 24px 24px}
+.xp-body h3{margin:0;font-size:20px;letter-spacing:-.02em}
+.xp-body ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.xp-body li{position:relative;padding-left:20px;font-size:15px;line-height:1.55;color:var(--muted)}
+.xp-body li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+.xp-body li b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{padding:6px 11px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:12.5px;color:var(--ink);font-family:'Geist Mono',monospace;transition:border-color .25s,color .25s,transform .25s}
+.chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.swap{animation:swap .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* flow svg */
+.flow{width:100%;max-width:520px;height:auto;overflow:visible}
+.fnode rect{fill:var(--solid);stroke:var(--line);stroke-width:1;transition:stroke .3s}
+.fnode text{fill:var(--ink)}
+.fnode .sub{fill:var(--muted);font-family:'Geist Mono',monospace;font-size:11.5px}
+.fnode .ic{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fnode{transition:transform .3s}
+.fnode.hot rect,.fnode:hover rect{stroke:var(--accent);stroke-width:1.5}
+.fpath{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 5;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.fpk{fill:var(--accent)}
+
+/* mini pipeline */
+.pipe{width:100%;max-width:500px;font-family:'Geist Mono',monospace;display:flex;flex-direction:column;gap:12px}
+.lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.inrow{padding:8px 12px;border-radius:8px;background:var(--solid);border:1px solid var(--line);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;animation:flowin 8s infinite}
+@keyframes flowin{0%{opacity:0;transform:translateX(-24px)}6%,72%{opacity:1;transform:none}84%,100%{opacity:.3;transform:none}}
+.outrow{font-size:13.5px;opacity:0;animation:pop 8s infinite}
+@keyframes pop{0%,34%{opacity:0;transform:translateY(8px)}42%,92%{opacity:1;transform:none}100%{opacity:0}}
+.wire{position:relative;flex:1;height:1px;background:var(--line);overflow:hidden}
+.wire b{position:absolute;top:-1px;left:0;width:40px;height:3px;border-radius:2px;background:var(--accent);animation:packet 1.6s linear infinite}
+@keyframes packet{from{transform:translateX(-40px)}to{transform:translateX(320px)}}
+.pnode{padding:10px 16px;border-radius:12px;border:1px solid var(--accent);color:var(--accent);font-size:13px;white-space:nowrap;background:var(--glow);animation:npulse 2.2s infinite}
+@keyframes npulse{0%{box-shadow:0 0 0 0 var(--glow)}70%,100%{box-shadow:0 0 0 14px transparent}}
+
+/* open source */
+.os-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:40px}
+.card{position:relative;overflow:hidden;padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--card);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.repo{display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:12.5px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:500;background:var(--glow);color:var(--accent)}
+.badge.merged{background:rgba(130,80,223,.12);color:#8250DF}
+[data-theme=dark] .badge.merged{color:#B392F0}
+.card h3{position:relative;margin:14px 0 0;font-size:17px;line-height:1.35;letter-spacing:-.01em}
+.card p{position:relative;margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.card .meta{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;font-size:13px;color:var(--muted)}
+.card .meta a{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:500}
+.more{margin-top:18px}
+.more summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-weight:500;color:var(--accent);padding:10px 0}
+.more summary::-webkit-details-marker{display:none}
+.more summary svg{transition:transform .3s}.more[open] summary svg{transform:rotate(90deg)}
+.prlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px;margin-top:8px}
+.pr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;transition:border-color .25s,transform .25s}
+.pr:hover{border-color:var(--accent);transform:translateX(4px)}
+.pr svg{flex:none;color:#8250DF}
+.pr span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr small{font-family:'Geist Mono',monospace;color:var(--muted);font-size:12px}
+
+/* projects */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:22px;margin-top:40px}
+.gorow{display:flex;align-items:center;gap:8px}
+.gorow .wire{min-width:18px}
+.gocount{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:12px;color:var(--muted)}
+.gocount b{font-weight:500;color:var(--ink)}
+.gocount .bad{color:#DC2626}
+.gonote{margin-top:10px;font-size:11.5px;color:var(--muted)}
+.proj .demo{margin:18px 0 0;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font-family:'Geist Mono',monospace;font-size:13px;min-height:196px;transition:background .4s}
+.proj .demo .q{color:var(--ink)}.proj .demo .q::before{content:"› ";color:var(--accent)}
+.step{display:flex;align-items:center;gap:10px;margin-top:8px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.step.in{opacity:1;transform:none}
+.step i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--glow);color:var(--accent);font-style:normal;font-size:11.5px}
+.cmp{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.cmp div{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.cmp i{height:8px;border-radius:99px;background:var(--chip);overflow:hidden}
+.cmp em{display:block;height:100%;width:0;border-radius:99px;background:var(--accent);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.cmp em.dim{background:var(--muted);opacity:.5}
+.cmp b{font-weight:500;color:var(--ink);text-align:right}
+.agents{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.agent{padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--solid);font-size:12px;transition:border-color .3s,color .3s,background .3s}
+.agent.hot{border-color:var(--accent);color:var(--accent);background:var(--glow)}
+.agents .sep{color:var(--muted)}
+.cands{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.cand{display:grid;grid-template-columns:90px 1fr 82px;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.cand i{height:8px;border-radius:99px;background:var(--chip);overflow:hidden}
+.cand em{display:block;height:100%;width:0;border-radius:99px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.cand b{font-weight:500;text-align:right}
+.links{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:40px;align-items:stretch}
+.sgroup .chips button{cursor:pointer}
+.chip.sel{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.chip.sel:hover{color:var(--bg)}
+.chip.pin:not(.sel){border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.used{position:sticky;top:100px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.used-head{padding:22px 24px 18px;border-bottom:1px solid var(--line);background:radial-gradient(var(--dot) 1px,transparent 1.2px) 0 0/22px 22px}
+.used-head small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.used-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin-top:8px}
+.used-name b{font-family:'Geist Mono',monospace;font-size:34px;font-weight:500;letter-spacing:-.03em;color:var(--accent)}
+.used-name span{font-size:14px;color:var(--muted)}
+.used-list{display:flex;flex-direction:column;gap:8px;padding:16px}
+.use{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--solid);opacity:0;transform:translateY(10px);animation:useIn .5s cubic-bezier(.2,.7,.2,1) forwards;transition:border-color .25s,translate .25s}
+.use:hover{border-color:var(--accent);translate:4px 0}
+@keyframes useIn{to{opacity:1;transform:none}}
+.use .gi{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--glow);color:var(--accent)}
+.use strong{display:block;font-size:15px;font-weight:600}
+.use small{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.use .kind{display:inline-block;margin-top:6px;font-family:'Geist Mono',monospace;font-size:11.5px;color:var(--accent)}
+.use .go{margin-left:auto;align-self:center;color:var(--muted)}
+.used-empty{padding:20px 24px 26px;font-size:14.5px;color:var(--muted)}
+.used-hint{display:flex;align-items:center;gap:8px;padding:12px 24px 16px;font-size:12.5px;color:var(--muted)}
+.sgroups{display:flex;flex-direction:column;gap:18px}
+.sgroup h4{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.sgroup .chips{margin-top:10px}
+
+/* achievements + contact */
+.ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:40px}
+.ach .card b{position:relative;display:block;font-family:'Geist Mono',monospace;font-size:28px;font-weight:500;letter-spacing:-.03em}
+.ach .card span{position:relative;display:block;margin-top:6px;font-size:14px;color:var(--muted);line-height:1.45}
+.edu-card{margin-top:16px;padding:20px 24px}
+.sec.sec-sm{padding:64px 0}
+.edu-head{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.edu-dates{margin-left:auto;padding:6px 12px;border-radius:999px;background:var(--chip);font-size:13px;color:var(--muted)}
+.gi.big,.achc .gi{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--glow);color:var(--accent);flex:none}
+.ach{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.achc{display:flex;flex-direction:column;gap:4px;padding:22px}
+.ach .achc .gi{display:grid;position:relative;width:40px;height:40px;margin:0 0 10px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ach .achc:hover .gi{transform:rotate(-8deg) scale(1.08)}
+.achc b{position:relative;margin-top:0!important;font-size:30px!important}
+.achc strong{position:relative;font-size:15px;font-weight:600}
+.achc span:last-child{position:relative;margin-top:0!important;font-size:13.5px}
+.contact{text-align:center;padding:130px 0 120px}
+.contact h2{font-size:clamp(34px,5vw,64px)}
+.contact .ctas{justify-content:center}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* cursor */
+.ring,.cdot{position:fixed;left:0;top:0;pointer-events:none;border-radius:50%;z-index:60}
+.ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--accent);transition:width .25s,height .25s,margin .25s,background .25s}
+.ring.big{width:58px;height:58px;margin:-29px 0 0 -29px;background:var(--ringfill)}
+.cdot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--accent)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;z-index:70;padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:14px;transition:opacity .3s,transform .3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:reveal .6s ease-in-out}
+@keyframes reveal{from{clip-path:circle(0 at var(--vx,90%) var(--vy,5%))}to{clip-path:circle(150% at var(--vx,90%) var(--vy,5%))}}
+@media (pointer:coarse){.ring,.cdot{display:none}}
+@media (max-width:1060px){.navlinks{display:none}}
+@media (max-width:980px){.grid2,.xp,.skills{grid-template-columns:1fr}.xpanel{position:static}.float{display:none}.sec{padding:84px 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.word,.fade,.reveal,.inrow,.outrow,.step{opacity:1;transform:none}}
+
+/* phones */
+@media (max-width:600px){.wrap{padding:0 18px}h1{font-size:36px}.hero{padding-top:92px}.hl-top,.hl-foot{padding-left:16px;padding-right:16px}.xp-vis{padding:14px;min-height:0}.xp-body{padding:18px}.card{padding:18px}.edu-dates{margin-left:0}.gorow .agent{padding:6px 8px;font-size:11.5px}.navin{height:68px}}
+html,body{overflow-x:clip}
+/* equal-height project cards */
+.proj-grid>.tiltwrap,.proj-grid .tilt,.proj-grid .panel{height:100%}
+.proj-grid .panel{display:flex;flex-direction:column}.proj-grid .links{margin-top:auto;padding-top:18px}
+/* line up label, title, text, demo, chips and links across the three project cards */
+@supports (grid-template-rows:subgrid){
+.proj-grid>.tiltwrap,.proj-grid .tilt,.proj-grid .panel{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;height:auto}
+.proj-grid .panel>*:not(.glare){min-width:0}
+.proj-grid .panel>p{align-self:start}
+.proj-grid .demo{min-height:0}
+.proj-grid .links{margin-top:0;align-self:end}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap navin">
+    <a class="logo" href="#top"><span class="mono">AC</span><span>Akshraj Chavda</span></a>
+    <div class="navlinks">
+      <a class="ul" href="#experience">Experience</a><a class="ul" href="#open-source">Open source</a><a class="ul" href="#projects">Projects</a><a class="ul" href="#skills">Skills</a><a class="ul" href="#achievements">Achievements</a><a class="ul" href="#education">Education</a><a class="ul" href="#contact">Contact</a>
+    </div>
+    <div class="tools">
+      <a class="btn sm mag" href="Akshraj-Chavda-Resume.pdf" download><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Resume</a>
+      <button class="iconbtn" id="theme" aria-label="Switch colour theme">
+        <svg id="ico-moon" class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg id="ico-sun" class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="bgA" aria-hidden="true"><div class="base"></div><div class="lit"></div><div class="fadeout"></div></div>
+  <div class="wrap" style="width:100%">
+    <div class="grid2">
+      <div>
+        <h1 id="headline"></h1>
+        <p class="role mono fade" style="animation-delay:700ms"><span class="p">$ whoami →</span> <span id="typed"></span><span class="caret">▍</span></p>
+        <p class="summary fade" style="animation-delay:820ms">Software engineer with 3 years at Crest Data building production-grade AI systems: multi-agent workflows on Temporal, LangGraph and MCP, plus the Python and Go services and data pipelines behind them. Code merged into Elasticsearch, Kibana and Elastic Integrations.</p>
+        <div class="ctas fade" style="animation-delay:940ms">
+          <a class="btn primary mag" href="#experience">See my work <svg class="arr ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a class="btn mag" href="Akshraj-Chavda-Resume.pdf" download><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download resume</a>
+          <div class="socials">
+            <a href="https://github.com/akshraj-05" aria-label="GitHub"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+            <a href="https://www.linkedin.com/in/akshraj-chavda/" aria-label="LinkedIn"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="mailto:akshrajchavda1520@gmail.com" aria-label="Email"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- work at a glance -->
+      <div class="tiltwrap fade" style="animation-delay:400ms">
+        <div class="tilt" id="heroCard" style="max-width:500px;margin-left:auto">
+          <div class="panel">
+            <div class="hl-top">
+              <svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="color:var(--accent)"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              What I build
+              <span class="tag"><span class="pulse" style="width:6px;height:6px"></span>In production</span>
+            </div>
+            <div class="glance" id="glance"></div>
+            <div class="hl-foot"><span class="mono">Crest Data · Dec 2023 – now</span><a href="#experience">See details <svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a></div>
+            <div class="glare"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="sec" id="experience">
+  <div class="wrap">
+    <div class="eyebrow reveal">Experience</div>
+    <h2 class="reveal">What I build at Crest Data</h2>
+    <div class="job reveal">
+      <span class="co"><span><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>Software Engineer · Crest Data</span>
+      <span class="mono">Dec 2023 – Present</span><span>·</span><span>Ahmedabad, India</span>
+    </div>
+    <div class="xp" id="xp">
+      <div class="xpl reveal"><div class="tabs" role="tablist" aria-label="Workstreams" id="tabs"></div><div class="xstack"><div class="lbl">Stack in this role</div><div class="chips" id="xStack"></div></div></div>
+      <div class="xpanel reveal"><div class="panel" id="xpanel"><div class="xp-vis" id="xpVis"></div><div class="xp-body" id="xpBody"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPEN SOURCE ============ -->
+<section class="sec alt" id="open-source">
+  <div class="wrap">
+    <div class="eyebrow reveal">Open source</div>
+    <h2 class="reveal">18 pull requests merged into Elastic</h2>
+    <p class="lead reveal">Reviewed by Elastic's maintainers and shipped to every Elastic user: new integrations, data streams, a Kibana connector and a fix in Elasticsearch core.</p>
+    <div class="os-grid" id="osGrid"></div>
+    <details class="more reveal">
+      <summary><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>Show all 18 merged pull requests</summary>
+      <div class="prlist" id="prList"></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="eyebrow reveal">Projects</div>
+    <h2 class="reveal">Things I built on my own</h2>
+    <div class="proj-grid">
+      <div class="tiltwrap reveal">
+        <article class="tilt proj"><div class="panel card" style="padding:24px">
+          <div class="repo"><svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Routing-as-a-Service</div>
+          <h3 style="font-size:22px">ToolSpotter</h3>
+          <p>Turns a plain-language request into a short, ordered tool plan for AI agents, using hybrid retrieval (BM25 + vectors) and a Gemini planner. Runs as a REST API or an MCP server.</p>
+          <div class="demo" id="tsDemo">
+            <div class="q" id="tsQ"></div>
+            <div id="tsSteps"></div>
+            <div class="cmp" id="tsCmp">
+              <div>ToolSpotter<i><em style="--w:95%"></em></i><b>95%</b></div>
+              <div>Keyword<i><em class="dim" style="--w:40%"></em></i><b>40%</b></div>
+            </div>
+          </div>
+          <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">MCP</span><span class="chip">Gemini</span><span class="chip">SQLite</span><span class="chip">Docker</span></div>
+          <div class="links">
+            <a class="btn sm" href="https://github.com/akshraj-05/toolspotter"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Code</a>
+            <a class="btn sm" href="https://pypi.org/project/toolspotter/">PyPI</a>
+            <a class="btn sm" href="https://hub.docker.com/r/akshraj05/toolspotter">Docker Hub</a>
+          </div>
+          <div class="glare"></div>
+        </div></article>
+      </div>
+      <div class="tiltwrap reveal" style="transition-delay:.12s">
+        <article class="tilt proj"><div class="panel card" style="padding:24px">
+          <div class="repo"><svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>AI Agent Olympics · Milan AI Week 2026</div>
+          <h3 style="font-size:22px">HirePilot AI</h3>
+          <p>A hiring platform where every resume passes a 3-agent LangChain pipeline that scores it against the job, sorts candidates, and lets recruiters override any decision.</p>
+          <div class="demo">
+            <div class="agents" id="hpAgents"><span class="agent">Resume analyzer</span><span class="sep">→</span><span class="agent">Decision maker</span><span class="sep">→</span><span class="agent">Insight agent</span></div>
+            <div class="cands" id="hpCands"></div>
+          </div>
+          <div class="chips"><span class="chip">FastAPI</span><span class="chip">LangChain</span><span class="chip">OpenAI</span><span class="chip">PostgreSQL</span><span class="chip">ChromaDB</span><span class="chip">Next.js</span></div>
+          <div class="links">
+            <a class="btn sm" href="https://github.com/akshraj-05/hirepilot-ai"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Code</a>
+          </div>
+          <div class="glare"></div>
+        </div></article>
+      </div>
+      <div class="tiltwrap reveal" style="transition-delay:.24s">
+        <article class="tilt proj"><div class="panel card" style="padding:24px">
+          <div class="repo"><svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/></svg>Concurrency in Go</div>
+          <h3 style="font-size:22px">Go Kafka Pipeline</h3>
+          <p>A Python producer publishes to Kafka; a Go consumer group passes messages through goroutine stages linked by channels (consume, validate, store in MongoDB), committing offsets after each insert and shutting down gracefully through context.</p>
+          <div class="demo" id="goDemo">
+            <div class="gorow"><span class="agent">producer.py</span><div class="wire"><b></b></div><span class="agent hot">Kafka · userKafka</span></div>
+            <div class="lbl" style="margin:14px 0 8px">Go consumer group · goroutines + channels</div>
+            <div class="gorow"><span class="agent" data-g="0">consume</span><div class="wire"><b style="animation-delay:.3s"></b></div><span class="agent" data-g="1">validate</span><div class="wire"><b style="animation-delay:.6s"></b></div><span class="agent" data-g="2">store</span></div>
+            <div class="gocount"><span>consumed <b id="gc0">0</b></span><span>rejected <b class="bad" id="gc1">0</b></span><span>stored in MongoDB <b id="gc2">0</b></span></div>
+            <div class="gonote">simulation · offset committed only after each insert</div>
+          </div>
+          <div class="chips"><span class="chip">Go</span><span class="chip">Kafka</span><span class="chip">sarama</span><span class="chip">Goroutines</span><span class="chip">MongoDB</span><span class="chip">Python</span></div>
+          <div class="links">
+            <a class="btn sm" href="https://github.com/akshraj-05/GoLang-Kafka-Streamline-Concurrency-in-Action"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Code</a>
+          </div>
+          <div class="glare"></div>
+        </div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="sec alt" id="skills">
+  <div class="wrap">
+    <div class="eyebrow reveal">Skills</div>
+    <h2 class="reveal">Backend and AI, end to end</h2>
+    <p class="lead reveal">Every skill below links to the real work where I used it.</p>
+    <div class="skills">
+      <div class="sgroups reveal" id="sgroups"></div>
+      <div class="reveal" id="usedBox"><div class="used" aria-live="polite">
+        <div class="used-head"><small>Where I used it</small><div class="used-name" id="usedName"></div></div>
+        <div class="used-list" id="usedList"></div>
+        <div class="used-hint" id="usedHint"><svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M9 11V6a3 3 0 0 1 6 0v5M5 11h14v10H5z"/></svg>Hover to preview, click to pin a skill and see where I used it.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACHIEVEMENTS ============ -->
+<section class="sec" id="achievements">
+  <div class="wrap">
+    <div class="eyebrow reveal">Achievements</div>
+    <h2 class="reveal">Problem solving, kept sharp</h2>
+    <div class="ach" id="ach"></div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section class="sec alt sec-sm" id="education">
+  <div class="wrap">
+    <div class="eyebrow reveal">Education</div>
+    <div class="card reveal edu-card">
+      <div class="edu-head">
+        <span class="gi big"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+        <div><h3 style="margin:0">B.E., Computer Engineering</h3><p style="margin:4px 0 0">L. D. College of Engineering, Ahmedabad</p></div>
+        <span class="mono edu-dates">Oct 2020 – May 2024</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="bgA" aria-hidden="true" style="opacity:.6"><div class="base"></div></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow reveal">Contact</div>
+    <h2 class="reveal">Let's build something reliable.</h2>
+    <p class="lead reveal" style="margin:16px auto 0">Open to backend and AI engineering roles. I reply within a day.</p>
+    <div class="ctas reveal">
+      <button class="btn primary mag" id="copyEmail"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>akshrajchavda1520@gmail.com</button>
+      <a class="btn mag" href="https://www.linkedin.com/in/akshraj-chavda/">LinkedIn</a>
+      <a class="btn mag" href="https://github.com/akshraj-05">GitHub</a>
+      <a class="btn mag" href="Akshraj-Chavda-Resume.pdf" download>Resume</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Akshraj Chavda</span><span class="mono">Built with care · light & dark</span></div></footer>
+
+<div class="toast" id="toast">Email copied</div>
+<div class="ring" id="ring" aria-hidden="true"></div>
+<div class="cdot" id="cdot" aria-hidden="true"></div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const I = {
+  agents: '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 6H12a3 3 0 0 1 3 3v.5M8.5 18H12a3 3 0 0 0 3-3v-.5"/>',
+  logs: '<path d="M4 7h16M4 12h16M4 17h10"/>', code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+  cloud: '<path d="M17.5 19H8a6 6 0 1 1 5.7-7.9A4.5 4.5 0 1 1 17.5 19z"/>', pr: '<circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M6 9v12"/>',
+  in: '<path d="M4 7h16M4 12h16M4 17h10"/>', dl: '<path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/>', wf: '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 6H12a3 3 0 0 1 3 3v.5M8.5 18H12a3 3 0 0 0 3-3v-.5"/>',
+  sc: '<path d="M4 6h6M4 12h10M4 18h8"/><path d="m16 15 2 2 4-4"/>', db: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+  ok: '<path d="M20 6 9 17l-5-5"/>', doc: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+  chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', bot: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', test: '<path d="M9 3h6M10 3v6L5 19a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 9V3"/>'
+};
+const svgI = (k, s = 18) => `<svg class="ico" aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24">${I[k]}</svg>`;
+
+// ---------- data ----------
+const PRS = [
+  ['integrations', 15302, '2025-10-07', '[ibm_qradar] Initial release of IBM QRadar'],
+  ['elasticsearch', 138094, '2025-11-24', '[IRONSCALES] Fix: cannot execute ILM policy delete step'],
+  ['elasticsearch', 138485, '2025-11-25', '[9.2] Backport of the ILM delete-step fix (#138094)'],
+  ['elasticsearch', 138486, '2025-11-25', '[9.1] Backport of the ILM delete-step fix (#138094)'],
+  ['elasticsearch', 138487, '2025-11-25', '[8.19] Backport of the ILM delete-step fix (#138094)'],
+  ['integrations', 16714, '2026-02-17', '[ti_flashpoint][alert] Add Flashpoint Alert data stream'],
+  ['integrations', 16726, '2026-02-24', '[ti_flashpoint][indicator] Add Flashpoint Indicator data stream'],
+  ['integrations', 15982, '2026-02-27', '[IRONSCALES] Initial release of IRONSCALES integration'],
+  ['integrations', 16741, '2026-03-10', '[ti_flashpoint][vulnerability] Add Flashpoint Vulnerability data stream'],
+  ['integrations', 18097, '2026-04-16', '[Forescout][Host] Add Forescout Host data stream'],
+  ['integrations', 18635, '2026-05-11', '[BeyondTrust EPM][Audit] Add Audit data stream'],
+  ['integrations', 19465, '2026-06-16', '[BeyondTrust EPM][Audit] Expose S3 Access Point ARN, tidy config'],
+  ['integrations', 18707, '2026-07-07', '[BeyondTrust EPM][Event] Add Event data stream'],
+  ['integrations', 20010, '2026-07-09', '[BeyondTrust EPM] Initial release of BeyondTrust EPM'],
+  ['integrations', 20465, '2026-08-11', '[ti_google_threat_intelligence] Add Vulnerability data stream'],
+  ['integrations', 20566, '2026-08-12', '[ti_flashpoint] Set X-FP-* headers for HTTP requests'],
+  ['kibana', 285533, '2026-09-07', '[Connector][GTI] Add Google Threat Intelligence connector'],
+  ['workflows', 60, '2026-09-07', 'Add Google Threat Intelligence workflows']
+];
+const prUrl = (r, n) => `https://github.com/elastic/${r}/pull/${n}`;
+const REPOS = [['integrations', 12], ['elasticsearch', 4], ['kibana', 1], ['workflows', 1]];
+const NOTABLE = [
+  { repo: 'elasticsearch', badge: 'Core fix', title: 'Fixed an ILM policy delete step that could not run', text: 'Found and fixed a failing index-lifecycle step in Elasticsearch itself. Backported to 9.2, 9.1 and 8.19.', n: 138094, date: 'Nov 2025' },
+  { repo: 'kibana', badge: 'Connector', title: 'Google Threat Intelligence connector', text: 'New Kibana action connector so alerting rules can enrich detections with threat-intel lookups, plus its workflows.', n: 285533, date: 'Sep 2026' },
+  { repo: 'integrations', badge: 'Primary author', title: 'IBM QRadar integration', text: 'Initial release: collects QRadar data into Elastic and maps it to ECS.', n: 15302, date: 'Oct 2025' },
+  { repo: 'integrations', badge: 'Primary author', title: 'IRONSCALES integration', text: 'Initial release of the IRONSCALES email-security integration.', n: 15982, date: 'Feb 2026' },
+  { repo: 'integrations', badge: 'Primary author', title: 'BeyondTrust EPM integration', text: 'Initial release with Audit and Event data streams, ingested from S3.', n: 20010, date: 'Jul 2026' },
+  { repo: 'integrations', badge: 'Data streams', title: 'Flashpoint, Forescout and GTI data streams', text: 'Alert, Indicator and Vulnerability streams for Flashpoint, a Forescout Host stream and a GTI Vulnerability stream.', n: 16714, date: '2026' }
+];
+const XP = [
+  { key: 'agents', desc: 'Temporal workflow running LangGraph + Gemini agents that draft design docs', icon: 'agents', title: 'Multi-agent production AI system', stat: '3 days → 5 min',
+    vis: { type: 'flow', nodes: [['User chat', 'requirements in plain words', 'chat'], ['Temporal parent workflow', 'FastAPI · PostgreSQL', 'wf'], ['3 child agent nodes', 'LangGraph + Gemini', 'agents'], ['RAG + MCP context', 'schemas · API specs · docs', 'db'], ['Technical Design Doc', 'ready in ~5 minutes', 'doc']] },
+    head: 'A production AI system that writes design documents',
+    bullets: ['Built the backend (<b>FastAPI, PostgreSQL, Temporal</b>) and authored its HLD and LLD.', 'A Temporal parent workflow runs <b>3 child agent nodes</b>; a RAG-backed chat pulls context through a <b>context-retrieval MCP server</b>.', 'Cut design-document turnaround from <b>3 days to 5 minutes</b>; added <b>Langfuse + SigNoz</b> tracing so failed steps are quick to find.'],
+    chips: ['Temporal', 'LangGraph', 'Gemini', 'MCP', 'RAG', 'Langfuse', 'SigNoz'] },
+  { key: 'logs', desc: 'Schema inference across JSON, CSV, TSV, key-value and syslog', icon: 'logs', title: 'Data onboarding pipeline', stat: '200+ vendors · 5 days → 10 min',
+    vis: { type: 'pipe' }, head: 'Any vendor\'s logs, mapped in minutes',
+    bullets: ['Infers event schemas across <b>5 formats</b>: JSON/NDJSON, CSV, TSV, key-value and syslog.', 'Now the onboarding path for <b>200+ vendors</b>.', 'Cut onboarding from <b>5 days to 10 minutes</b>.'],
+    chips: ['Python', 'Schema inference', 'ECS', 'Elasticsearch'] },
+  { key: 'codegen', desc: 'Supervisor, analyzer, generator, reviewer and tester agents', icon: 'code', title: 'Code-generation agents', stat: '4 days → 15 min · 12 packages',
+    vis: { type: 'flow', nodes: [['Supervisor', 'plans the package', 'agents'], ['Analyzer', 'reads vendor docs + samples', 'eye'], ['Generator', 'writes pipelines + fields', 'code'], ['Reviewer', 'checks against Elastic rules', 'sc'], ['Tester', 'runs system tests', 'test']] },
+    head: '5 agents that author Elastic packages',
+    bullets: ['Authored <b>5 agents</b> (supervisor, analyzer, generator, reviewer, tester) for an internal code-generation framework.', 'Cut Elastic package authoring from <b>4 days to 15 minutes</b> across <b>12 packages</b>.'],
+    chips: ['LangGraph', 'Agents', 'Evals', 'Elastic packages'] },
+  { key: 'ingest', desc: 'Collectors with pagination, rate limits and retries, mapped to ECS', icon: 'dl', title: 'Data collection in Go & Java', stat: 'APIs · syslog · AWS · GCP · Azure',
+    vis: { type: 'flow', nodes: [['Sources', 'vendor APIs · syslog · clouds', 'cloud'], ['Collectors', 'written in Go and Java', 'code'], ['Resilience', 'pagination · rate limits · retries', 'wf'], ['ECS mapping', 'raw logs → common schema', 'sc'], ['Elastic', 'searchable in Kibana', 'db']] },
+    head: 'Collecting data from APIs, syslog and every major cloud',
+    bullets: ['Built data collection in <b>Go</b> and <b>Java</b> from <b>vendor APIs</b>, <b>syslog</b> and the major clouds: <b>AWS S3/SQS</b>, <b>GCP Pub/Sub and Cloud Storage</b>, <b>Azure Event Hub</b>.', 'API collectors handle <b>pagination, rate limits and retries</b>, and map raw logs to <b>ECS</b>.'],
+    chips: ['Go', 'Java', 'REST APIs', 'Syslog', 'AWS', 'GCP', 'Azure', 'ECS'] },
+  { key: 'prbot', desc: 'FastAPI service that pre-reviews every pull request', icon: 'pr', title: 'PR analysis bot', stat: '90% less review time',
+    vis: { type: 'flow', nodes: [['Git webhook', 'new or updated PR', 'pr'], ['FastAPI service', 'validates + queues', 'code'], ['Async background jobs', 'diff analysis', 'wf'], ['PostgreSQL', 'history + findings', 'db'], ['Review comments', 'posted on the PR', 'chat']] },
+    head: 'A bot that pre-reviews every pull request',
+    bullets: ['Built with <b>FastAPI, PostgreSQL, async background jobs and Docker</b>.', 'Cut PR review time by <b>90%</b>.'],
+    chips: ['FastAPI', 'PostgreSQL', 'Async jobs', 'Docker'] }
+];
+const PIPE = { ins: ['{"evt":"login","ip":"10.2.4.1","ok":false}', '2026-12-07T09:14:02,deny,10.0.0.8,443', '<134>Dec 7 sshd[812]: Failed password', 'user=jdoe action=upload bytes=2048'], outs: [['event.action', '"login"'], ['source.ip', '"10.2.4.1"'], ['event.outcome', '"failure"'], ['destination.port', '443']] };
+const SKILL_GROUPS = [
+  ['Languages', ['Python', 'Go', 'Java', 'SQL', 'JavaScript', 'C++']],
+  ['Backend & data', ['FastAPI', 'Temporal', 'PostgreSQL', 'SQLite', 'MongoDB', 'Kafka', 'Elasticsearch', 'Kibana', 'Logstash', 'REST APIs', 'SigNoz']],
+  ['AI engineering', ['LangChain', 'LangGraph', 'MCP', 'RAG', 'Hybrid search', 'Evals', 'Langfuse', 'ChromaDB', 'Gemini', 'OpenAI', 'Claude API']],
+  ['Cloud & DevOps', ['AWS S3/SQS', 'GCP Pub/Sub', 'Azure Event Hub', 'Docker', 'Git', 'Linux']]
+];
+const ACH = [
+  { icon: 'code', n: 1000, suf: '+', title: 'LeetCode problems solved', sub: 'over 400+ active days', url: 'https://leetcode.com/u/akshraj_05/' },
+  { icon: 'star', n: 1748, suf: '', pre: '3★ · ', title: 'CodeChef rating', sub: '3-star coder', url: 'https://www.codechef.com/users/akshraj_07' },
+  { icon: 'star', t: '5★', title: 'HackerRank', sub: 'in C, C++ and SQL', url: 'https://www.hackerrank.com/akshraj_05' },
+  { icon: 'trophy', t: 'Hackathon', title: 'AI Agent Olympics', sub: 'Milan AI Week 2026 · built HirePilot AI', url: '#projects' }
+];
+
+// ---------- hero ----------
+(function hero() {
+  const text = 'I build production-grade AI systems and the backend that powers them.', w = text.split(' '), hl = [2, 3, 4];
+  $('headline').innerHTML = w.map((x, i) => `<span class="word" style="animation-delay:${200 + i * 50}ms${hl.includes(i) ? ';color:var(--accent)' : ''}">${x}</span>`).join('');
+  const roles = ['AI Engineer', 'Backend Engineer', 'Multi-agent systems in production', 'Temporal · LangGraph · MCP · RAG', 'Data pipelines in Python and Go', 'Elastic open-source contributor'], el = $('typed');
+  if (reduce) el.textContent = roles[0];
+  else { let i = 0, c = 0, del = false; const step = () => { const r = roles[i];
+    if (!del) { c++; if (c >= r.length) { del = true; el.textContent = r; return setTimeout(step, 1700); } }
+    else { c--; if (c <= 0) { del = false; i = (i + 1) % roles.length; el.textContent = ''; return setTimeout(step, 250); } }
+    el.textContent = r.slice(0, c); setTimeout(step, del ? 30 : 65); }; step(); }
+  const G = [
+    ['agents', 'Multi-agent production AI system', 'Temporal parent workflow, LangGraph + Gemini agents, RAG and an MCP context server', 'design docs in minutes, not days', 'xp', 0],
+    ['logs', 'Data onboarding pipeline', 'Schema inference across JSON, CSV, TSV, key-value and syslog', 'the onboarding path for 200+ vendors', 'xp', 1],
+    ['dl', 'Data collection in Go & Java', 'Collectors for vendor APIs, syslog, AWS, GCP and Azure', 'pagination, rate limits and retries built in', 'xp', 3],
+    ['pr', 'Elastic open source', 'Integrations, a Kibana connector and a fix in Elasticsearch core', '18 merged pull requests', 'os', 0]
+  ];
+  $('glance').innerHTML = G.map(([ic, t, d, tag], i) => `<button class="gl" data-i="${i}"><span class="gi">${svgI(ic, 19)}</span><span><strong>${esc(t)}</strong><small>${esc(d)}</small><span class="tagline">${esc(tag)}</span></span><svg class="ico go" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span class="bar"></span></button>`).join('');
+  const rows = [...document.querySelectorAll('.gl')];
+  rows.forEach((b, i) => b.addEventListener('click', () => {
+    const [, , , , where, idx] = G[i];
+    if (where === 'xp') { xpStarted = true; showXP(idx, true); $('experience').scrollIntoView({ behavior: 'smooth' }); }
+    else $('open-source').scrollIntoView({ behavior: 'smooth' });
+  }));
+  let gk = 0, paused = false;
+  $('glance').addEventListener('mouseenter', () => { paused = true; rows.forEach(r => r.classList.remove('hot')); });
+  $('glance').addEventListener('mouseleave', () => { paused = false; });
+  const cycle = () => { if (!paused) { rows.forEach((r, j) => r.classList.toggle('hot', j === gk)); gk = (gk + 1) % rows.length; } };
+  if (!reduce) setTimeout(() => { cycle(); setInterval(cycle, 2600); }, 1200);
+})();
+function countTo(el, n, suf, ms) {
+  if (reduce) { el.textContent = n + suf; return; }
+  const t0 = performance.now(); const tick = now => { const k = Math.min(1, (now - t0) / ms); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+}
+
+
+// ---------- experience tabs ----------
+let flowTimer, xpIndex = 0, xpTimer;
+function flowSVG(nodes) {
+  const W = 236, H = 56, gap = 76, X = [14, 270], Ht = 10 + (nodes.length - 1) * gap + H + 10;
+  let out = '';
+  const pos = nodes.map((n, i) => ({ x: X[i % 2], y: 10 + i * gap }));
+  pos.slice(0, -1).forEach((p, i) => {
+    const q = pos[i + 1], x1 = p.x + W / 2, y1 = p.y + H, x2 = q.x + W / 2, y2 = q.y;
+    out += `<path id="fp${i}" class="fpath" d="M${x1} ${y1} C ${x1} ${y1 + 22}, ${x2} ${y2 - 22}, ${x2} ${y2}"/>`;
+    if (!reduce) out += `<circle class="fpk" r="4.5"><animateMotion dur="0.9s" repeatCount="indefinite" begin="${i * 0.9}s"><mpath href="#fp${i}"/></animateMotion></circle>`;
+  });
+  nodes.forEach(([t, sub, ic], i) => { const p = pos[i];
+    out += `<g class="fnode" transform="translate(${p.x} ${p.y})"><rect width="${W}" height="${H}" rx="13"/><g transform="translate(14 16)"><svg class="ic" width="24" height="24" viewBox="0 0 24 24">${I[ic]}</svg></g><text x="50" y="25" font-size="14" font-weight="600">${esc(t)}</text><text class="sub" x="50" y="43">${esc(sub)}</text></g>`; });
+  return `<svg class="flow" viewBox="0 0 520 ${Ht}" role="img" aria-label="${esc(nodes.map(n => n[0]).join(' to '))}">${out}</svg>`;
+}
+function pipeHTML() {
+  return `<div class="pipe"><div class="lbl">raw logs · json · csv · tsv · kv · syslog</div>
+    <div style="display:flex;flex-direction:column;gap:8px">${PIPE.ins.map((x, i) => `<div class="inrow" style="animation-delay:${i * .6}s">${esc(x)}</div>`).join('')}</div>
+    <div style="display:flex;align-items:center;gap:12px;margin:4px 0"><div class="wire"><b></b></div><div class="pnode">infer schema → ECS</div><div class="wire"><b style="animation-delay:.8s"></b></div></div>
+    <div class="lbl">structured fields</div>
+    <div style="display:flex;flex-direction:column;gap:6px">${PIPE.outs.map(([k, v], i) => `<div class="outrow" style="animation-delay:${i * .3}s"><span style="color:var(--accent)">${k}</span> ${esc(v)}</div>`).join('')}</div></div>`;
+}
+function renderXP(i) {
+  const x = XP[i];
+  $('xpVis').innerHTML = x.vis.type === 'flow' ? flowSVG(x.vis.nodes) : pipeHTML();
+  $('xpBody').innerHTML = `<h3>${esc(x.head)}</h3><ul>${x.bullets.map(b => `<li>${b}</li>`).join('')}</ul><div class="chips">${x.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>`;
+}
+// keep the panel at the height of its tallest tab so the section never jumps when tabs switch
+function lockXPHeight() {
+  const p = $('xpanel'); p.style.minHeight = '';
+  let max = 0; XP.forEach((_, k) => { renderXP(k); max = Math.max(max, p.offsetHeight); });
+  p.style.minHeight = max + 'px'; renderXP(xpIndex);
+}
+function showXP(i, user) {
+  xpIndex = i; const x = XP[i];
+  document.querySelectorAll('.tab').forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; const p = t.querySelector('.prog'); p.style.animation = 'none'; p.offsetWidth; p.style.animation = ''; });
+  renderXP(i);
+  const p = $('xpanel'); p.classList.remove('swap'); p.offsetWidth; p.classList.add('swap');
+  clearInterval(flowTimer);
+  const nodes = $('xpVis').querySelectorAll('.fnode');
+  if (nodes.length) { let k = 0; const tick = () => { nodes.forEach((n, j) => n.classList.toggle('hot', j === k)); k = (k + 1) % nodes.length; }; tick(); if (!reduce) flowTimer = setInterval(tick, 900); }
+  clearTimeout(xpTimer);
+  if (!reduce && !user) xpTimer = setTimeout(() => showXP((xpIndex + 1) % XP.length), 9000);
+  if (user) $('xp').classList.add('paused');
+}
+$('tabs').innerHTML = XP.map((x, i) => `<button class="tab" role="tab" id="tab-${x.key}"><span class="ti">${svgI(x.icon)}</span><span><strong>${esc(x.title)}</strong><span class="td">${esc(x.desc)}</span><small>${esc(x.stat)}</small></span><span class="prog"></span></button>`).join('');
+document.querySelectorAll('.tab').forEach((t, i) => {
+  t.addEventListener('click', () => showXP(i, true));
+  t.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = (i + (e.key === 'ArrowDown' ? 1 : XP.length - 1)) % XP.length; showXP(n, true); document.querySelectorAll('.tab')[n].focus(); } });
+});
+let xpStarted = false;
+$('xStack').innerHTML = ['Python', 'Go', 'Java', 'FastAPI', 'PostgreSQL', 'Temporal', 'LangGraph', 'Gemini', 'MCP', 'RAG', 'Elasticsearch', 'Docker', 'AWS', 'GCP', 'Azure'].map(c => `<span class="chip">${c}</span>`).join('');
+lockXPHeight(); document.fonts && document.fonts.ready.then(lockXPHeight);
+let xpRT; addEventListener('resize', () => { clearTimeout(xpRT); xpRT = setTimeout(lockXPHeight, 200); });
+
+// ---------- open source ----------
+$('osGrid').innerHTML = NOTABLE.map((c, i) => `<a class="card reveal" style="transition-delay:${i * 70}ms" href="${prUrl(c.repo, c.n)}">
+  <div style="position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="repo">${svgI('pr', 15)}elastic/${c.repo}</span><span class="badge">${c.badge}</span></div>
+  <h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>
+  <div class="meta"><span class="badge merged">${svgI('ok', 13)}Merged · ${c.date}</span><span style="color:var(--accent);font-weight:500">#${c.n} ↗</span></div></a>`).join('');
+$('prList').innerHTML = PRS.map(([r, n, d, t]) => `<a class="pr" href="${prUrl(r, n)}">${svgI('pr', 16)}<span>${esc(t)}</span><small>${r} · ${d.slice(0, 7)}</small></a>`).join('');
+
+// ---------- projects ----------
+const TS = { q: '"find open p1 bugs and summarise them"', steps: ['github.search_issues(label: p1)', 'github.get_issue(id)', 'summarise(issues)'] };
+let tsRun = 0;
+async function runTS() {
+  const id = ++tsRun, wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  while (id === tsRun) {
+    $('tsQ').textContent = ''; $('tsSteps').innerHTML = TS.steps.map((s, i) => `<div class="step"><i>${i + 1}</i>${esc(s)}</div>`).join('');
+    document.querySelectorAll('#tsCmp em').forEach(e => e.style.width = '0');
+    for (let i = 1; i <= TS.q.length; i++) { if (id !== tsRun) return; $('tsQ').textContent = TS.q.slice(0, i); await wait(28); }
+    await wait(300);
+    for (const s of document.querySelectorAll('#tsSteps .step')) { s.classList.add('in'); await wait(380); }
+    document.querySelectorAll('#tsCmp em').forEach(e => e.style.width = e.style.getPropertyValue('--w'));
+    await wait(4200); if (reduce) return;
+  }
+}
+const CANDS = [['Candidate A', 88, 'Shortlist', 'var(--ok)'], ['Candidate B', 64, 'Review', '#D97706'], ['Candidate C', 31, 'Reject', '#DC2626']];
+let hpRun = 0;
+async function runHP() {
+  const id = ++hpRun, wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms)), ags = document.querySelectorAll('#hpAgents .agent');
+  while (id === hpRun) {
+    $('hpCands').innerHTML = CANDS.map(([n]) => `<div class="cand"><span class="mono">${n}</span><i><em></em></i><b style="opacity:0"></b></div>`).join('');
+    for (const a of ags) { if (id !== hpRun) return; ags.forEach(x => x.classList.remove('hot')); a.classList.add('hot'); await wait(700); }
+    ags.forEach(x => x.classList.remove('hot'));
+    document.querySelectorAll('#hpCands .cand').forEach((c, i) => { const [, s, label, col] = CANDS[i]; const em = c.querySelector('em'); em.style.background = col; em.style.width = s + '%'; const b = c.querySelector('b'); b.textContent = s + ' · ' + label; b.style.color = col; b.style.opacity = 1; b.style.transition = 'opacity .5s ' + (i * .15) + 's'; });
+    await wait(4200); if (reduce) return;
+  }
+}
+
+// ---------- skills ----------
+I.star = '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>';
+I.trophy = '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>';
+$('ach').innerHTML = ACH.map((x, i) => `<a href="${x.url}" class="card reveal achc" style="transition-delay:${i * 80}ms">
+  <span class="gi">${svgI(x.icon, 19)}</span>
+  <b ${x.n ? `data-n="${x.n}" data-s="${x.suf}" data-p="${x.pre || ''}"` : ''}>${x.t || (x.pre || '') + '0' + x.suf}</b>
+  <strong>${esc(x.title)}</strong><span>${esc(x.sub)}</span></a>`).join('');
+function runGo() {
+  const st = [...document.querySelectorAll('#goDemo [data-g]')], c = [0, 0, 0];
+  if (reduce) return;
+  setInterval(() => {
+    const bad = Math.random() < .15;
+    st.forEach(x => x.classList.remove('hot'));
+    st[0].classList.add('hot'); c[0]++;
+    setTimeout(() => { st[0].classList.remove('hot'); st[1].classList.add('hot'); }, 180);
+    setTimeout(() => { st[1].classList.remove('hot'); if (bad) c[1]++; else { st[2].classList.add('hot'); c[2]++; } c.forEach((v, i) => $('gc' + i).textContent = v); }, 360);
+  }, 700);
+}
+// ---------- skills: where I used it ----------
+const PLACES = {
+  GO: { t: 'Go Kafka Pipeline', d: 'Go consumer group with goroutine stages linked by channels', k: 'Project', ic: 'code', go: ['projects'] },
+  AI: { t: 'Multi-agent production AI system', d: 'Temporal parent workflow, LangGraph + Gemini agents, RAG and an MCP context server', k: 'Experience', ic: 'agents', go: ['xp', 0] },
+  PIPE: { t: 'Data onboarding pipeline', d: 'Schema inference across 5 formats, onboarding 200+ vendors', k: 'Experience', ic: 'logs', go: ['xp', 1] },
+  GEN: { t: 'Code-generation agents', d: '5 agents that author Elastic packages: 4 days → 15 minutes', k: 'Experience', ic: 'code', go: ['xp', 2] },
+  COL: { t: 'Data collection in Go & Java', d: 'Collectors for vendor APIs, syslog, AWS, GCP and Azure', k: 'Experience', ic: 'dl', go: ['xp', 3] },
+  BOT: { t: 'PR analysis bot', d: 'FastAPI service with async jobs that cut PR review time by 90%', k: 'Experience', ic: 'pr', go: ['xp', 4] },
+  OS: { t: 'Elastic open source', d: '18 merged PRs: integrations, a Kibana connector, a core fix', k: 'Open source', ic: 'pr', go: ['open-source'] },
+  TS: { t: 'ToolSpotter', d: 'Routing-as-a-Service for AI agents, published on PyPI and Docker Hub', k: 'Project', ic: 'code', go: ['projects'] },
+  HP: { t: 'HirePilot AI', d: '3-agent hiring platform built at Milan AI Week 2026', k: 'Project', ic: 'agents', go: ['projects'] },
+  CP: { t: 'Competitive programming', d: '1000+ LeetCode problems, 5★ HackerRank in C, C++ and SQL', k: 'Achievement', ic: 'star', go: ['achievements'] }
+};
+const USED = {
+  'Python': ['AI', 'PIPE', 'BOT', 'TS', 'HP', 'GO'], 'Go': ['COL', 'GO'], 'Java': ['COL'], 'SQL': ['BOT', 'CP'], 'JavaScript': ['HP'], 'C++': ['CP'],
+  'FastAPI': ['AI', 'BOT', 'TS', 'HP'], 'Temporal': ['AI'], 'PostgreSQL': ['AI', 'BOT', 'HP'], 'SQLite': ['TS'], 'MongoDB': ['GO'], 'Kafka': ['GO'], 'Elasticsearch': ['OS', 'PIPE', 'COL'],
+  'Kibana': ['OS', 'COL'], 'REST APIs': ['COL', 'TS'], 'SigNoz': ['AI'],
+  'LangChain': ['HP'], 'LangGraph': ['AI', 'GEN'], 'MCP': ['AI', 'TS'], 'RAG': ['AI'], 'Hybrid search': ['TS'], 'Evals': ['TS'], 'Langfuse': ['AI'],
+  'ChromaDB': ['HP'], 'Gemini': ['AI', 'TS'], 'OpenAI': ['HP'],
+  'AWS S3/SQS': ['COL', 'OS'], 'GCP Pub/Sub': ['COL'], 'Azure Event Hub': ['COL'], 'Docker': ['BOT', 'TS']
+};
+I.star = I.star || '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>';
+$('sgroups').innerHTML = SKILL_GROUPS.map(([g, xs]) => `<div class="sgroup"><h4>${g}</h4><div class="chips">${xs.map(x => `<button class="chip" data-skill="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`).join('');
+let shownSkill = null;
+function showUsed(skill) {
+  if (skill === shownSkill) return; // already showing it: don't rebuild or replay the animation
+  shownSkill = skill;
+  document.querySelectorAll('[data-skill]').forEach(c => c.classList.toggle('sel', c.dataset.skill === skill));
+  const keys = USED[skill] || [];
+  $('usedName').innerHTML = `<b>${esc(skill)}</b><span>${keys.length ? `in ${keys.length} place${keys.length > 1 ? 's' : ''}` : 'everyday toolkit'}</span>`;
+  $('usedList').innerHTML = keys.length ? keys.map((k, i) => { const p = PLACES[k];
+    return `<a class="use" href="#${p.go[0] === 'xp' ? 'experience' : p.go[0]}" data-go="${p.go.join(':')}" style="animation-delay:${i * 70}ms"><span class="gi">${svgI(p.ic, 18)}</span><span><strong>${esc(p.t)}</strong><small>${esc(p.d)}</small><span class="kind">${p.k}</span></span><svg class="ico go" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>`; }).join('')
+    : `<div class="used-empty">Part of my everyday toolkit, used alongside the systems above.</div>`;
+  $('usedList').querySelectorAll('[data-go^="xp"]').forEach(a => a.addEventListener('click', () => { xpStarted = true; showXP(+a.dataset.go.split(':')[1], true); }));
+}
+const FEATURED = ['Temporal', 'Python', 'MCP', 'Go', 'Elasticsearch', 'LangGraph', 'FastAPI'];
+let fk = 0, autoUsed = null, touched = false;
+const stopAuto = () => { touched = true; clearInterval(autoUsed); };
+// hover previews a skill; click pins it, and the panel returns to the pinned skill when the pointer leaves the list
+let pinned = null;
+const backToPinned = () => { if (pinned) showUsed(pinned); };
+document.querySelectorAll('[data-skill]').forEach(c => {
+  c.addEventListener('mouseenter', () => { stopAuto(); showUsed(c.dataset.skill); });
+  c.addEventListener('focus', () => { stopAuto(); showUsed(c.dataset.skill); });
+  c.addEventListener('click', () => {
+    stopAuto(); pinned = c.dataset.skill; $('usedHint').style.display = 'none';
+    document.querySelectorAll('[data-skill]').forEach(x => { x.classList.toggle('pin', x === c); x.setAttribute('aria-pressed', x === c); });
+    showUsed(pinned);
+  });
+});
+$('sgroups').addEventListener('mouseleave', backToPinned);
+$('sgroups').addEventListener('focusout', e => { if (!$('sgroups').contains(e.relatedTarget)) backToPinned(); });
+showUsed(FEATURED[0]);
+function startAutoUsed() { if (reduce || touched || autoUsed) return; autoUsed = setInterval(() => { fk = (fk + 1) % FEATURED.length; showUsed(FEATURED[fk]); }, 3200); }
+function readColors() {}
+
+// ---------- theme ----------
+$('theme').addEventListener('click', e => {
+  const flip = () => { const dark = document.documentElement.dataset.theme !== 'dark'; document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    $('ico-moon').style.display = dark ? 'none' : ''; $('ico-sun').style.display = dark ? '' : 'none'; readColors(); };
+  document.documentElement.style.setProperty('--vx', e.clientX + 'px'); document.documentElement.style.setProperty('--vy', e.clientY + 'px');
+  if (document.startViewTransition && !reduce) document.startViewTransition(flip); else flip();
+});
+$('copyEmail').addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText('akshrajchavda1520@gmail.com'); const t = $('toast'); t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1600); });
+
+// ---------- pointer effects ----------
+const ring = $('ring'), dot = $('cdot'), heroEl = document.querySelector('.hero'), heroCard = $('heroCard');
+let mx = -999, my = -999, rx = -100, ry = -100, lastMag = null, lastTilt = null;
+function tiltTo(el, cx, cy, strength) {
+  const r = el.getBoundingClientRect(), nx = (cx - (r.left + r.width / 2)) / r.width, ny = (cy - (r.top + r.height / 2)) / r.height;
+  el.style.transform = `rotateY(${nx * strength}deg) rotateX(${-ny * strength}deg)`; el.classList.add('hot');
+  const g = el.querySelector('.glare'); if (g) { g.style.setProperty('--gx', (cx - r.left) + 'px'); g.style.setProperty('--gy', (cy - r.top) + 'px'); }
+}
+addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.transform = `translate(${mx}px,${my}px)`;
+  const hr = heroEl.getBoundingClientRect(); heroEl.style.setProperty('--mx', (mx - hr.left) + 'px'); heroEl.style.setProperty('--my', (my - hr.top) + 'px');
+  if (!reduce) {
+    if (hr.bottom > 0) tiltTo(heroCard, mx, my, 9);
+    const t = e.target.closest('.proj');
+    if (lastTilt && lastTilt !== t) { lastTilt.style.transform = ''; lastTilt.classList.remove('hot'); }
+    if (t) tiltTo(t, mx, my, 7); lastTilt = t;
+  }
+  const card = e.target.closest('.stat,.card');
+  if (card) { const c = card.getBoundingClientRect(); card.style.setProperty('--cx', (mx - c.left) + 'px'); card.style.setProperty('--cy', (my - c.top) + 'px'); }
+  const mag = e.target.closest('.mag');
+  if (lastMag && lastMag !== mag) lastMag.style.transform = '';
+  if (mag && !reduce) { const b = mag.getBoundingClientRect(); mag.style.transform = `translate(${(mx - b.left - b.width / 2) * .2}px,${(my - b.top - b.height / 2) * .3}px)`; }
+  lastMag = mag || null;
+});
+addEventListener('mouseover', e => ring.classList.toggle('big', !!e.target.closest('a,button')));
+(function loop() { rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); })();
+
+// ---------- scroll: nav state, reveals, start section animations when seen ----------
+const secs = ['experience', 'open-source', 'projects', 'skills', 'achievements', 'education', 'contact'].map(id => $(id));
+addEventListener('scroll', () => {
+  $('nav').classList.toggle('scrolled', scrollY > 10);
+  let cur = null; secs.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = s.id; });
+  document.querySelectorAll('.navlinks a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+}, { passive: true });
+let statsDone = false, projDone = false;
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return; en.target.classList.add('in');
+  if (en.target.closest('#experience') && !xpStarted) { xpStarted = true; showXP(0); }
+  if (en.target.closest('#projects') && !projDone) { projDone = true; runTS(); runHP(); runGo(); }
+  if (en.target.id === 'usedBox') startAutoUsed();
+  const nb = en.target.querySelector && en.target.querySelector('b[data-n]');
+  if (nb && !nb.dataset.done) { nb.dataset.done = 1; const p = nb.dataset.p; countTo({ set textContent(v) { nb.textContent = p + v; } }, +nb.dataset.n, nb.dataset.s, 1500); }
+}), { threshold: .2 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+// external links open in a new tab so visitors keep the portfolio open
+document.querySelectorAll('a[href^="http"]').forEach(l => { l.target = '_blank'; l.rel = 'noopener noreferrer'; });
+
+</script>
+</body>
+</html>
