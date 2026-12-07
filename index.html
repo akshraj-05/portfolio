@@ -80,6 +80,9 @@ h1{margin:0;font-size:clamp(38px,min(4.3vw,7.2vh),62px);line-height:1.04;letter-
 .summary{margin:14px 0 0;max-width:560px;font-size:17px;line-height:1.6;color:var(--muted)}
 /* keep the dot grid and spotlight from showing through the hero text */
 .hero-copy{position:relative;z-index:1}
+.avail{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;padding:6px 14px 6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ok) 35%,var(--line));background:var(--solid);color:var(--ink);font-size:13px;font-weight:500;transition:border-color .2s}
+.avail:hover{border-color:var(--ok)}
+.avail .pulse{width:7px;height:7px;background:var(--ok)}
 .hero-copy .role,.hero-copy .summary{position:relative}
 .hero-copy .role::before,.hero-copy .summary::before{content:"";position:absolute;inset:-14px -24px;z-index:-1;border-radius:28px;background:var(--bg);filter:blur(12px);opacity:.96;pointer-events:none}
 .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px}
@@ -359,6 +362,7 @@ html,body{overflow-x:clip}
   <div class="wrap" style="width:100%">
     <div class="grid2">
       <div class="hero-copy">
+        <a class="avail fade" href="#contact" style="animation-delay:150ms"><span class="pulse" aria-hidden="true"></span>Open to backend &amp; AI roles</a>
         <h1 id="headline"></h1>
         <p class="role mono fade" style="animation-delay:700ms"><span class="p">$ whoami →</span> <span id="typed"></span><span class="caret">▍</span></p>
         <p class="summary fade" style="animation-delay:820ms">Software engineer with 3 years of experience building production AI systems: multi-agent workflows on Temporal, LangGraph and MCP, plus the Python and Go services and data pipelines behind them. Code merged into Elasticsearch, Kibana and Elastic Integrations.</p>
