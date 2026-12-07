@@ -11,13 +11,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://akshraj-chavda.vercel.app/">
 <meta property="og:title" content="Akshraj Chavda · Backend & AI Engineer">
-<meta property="og:description" content="I build production-grade AI systems and the backend that powers them. 18 merged pull requests in Elastic open source.">
+<meta property="og:description" content="I build production AI systems and the backend that powers them. 18 merged pull requests in Elastic open source.">
 <meta property="og:image" content="https://akshraj-chavda.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Akshraj Chavda · Backend & AI Engineer">
-<meta name="twitter:description" content="I build production-grade AI systems and the backend that powers them.">
+<meta name="twitter:description" content="I build production AI systems and the backend that powers them.">
 <meta name="twitter:image" content="https://akshraj-chavda.vercel.app/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -361,7 +361,7 @@ html,body{overflow-x:clip}
       <div class="hero-copy">
         <h1 id="headline"></h1>
         <p class="role mono fade" style="animation-delay:700ms"><span class="p">$ whoami →</span> <span id="typed"></span><span class="caret">▍</span></p>
-        <p class="summary fade" style="animation-delay:820ms">Software engineer with 3 years of experience building production-grade AI systems: multi-agent workflows on Temporal, LangGraph and MCP, plus the Python and Go services and data pipelines behind them. Code merged into Elasticsearch, Kibana and Elastic Integrations.</p>
+        <p class="summary fade" style="animation-delay:820ms">Software engineer with 3 years of experience building production AI systems: multi-agent workflows on Temporal, LangGraph and MCP, plus the Python and Go services and data pipelines behind them. Code merged into Elasticsearch, Kibana and Elastic Integrations.</p>
         <div class="ctas fade" style="animation-delay:940ms">
           <a class="btn primary mag" href="#experience">See my work <svg class="arr ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
           <a class="btn mag" href="Akshraj-Chavda-Resume.pdf" download><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download resume</a>
@@ -598,7 +598,7 @@ const NOTABLE = [
 ];
 const XP = [
   { key: 'agents', desc: 'Temporal + LangGraph agents that draft design docs', icon: 'agents', title: 'Multi-agent production AI system', stat: '3 days → 5 min',
-    vis: { type: 'flow', nodes: [['User chat', 'requirements in plain words', 'chat'], ['Temporal parent workflow', 'FastAPI · PostgreSQL', 'wf'], ['3 child agent nodes', 'LangGraph + Gemini', 'agents'], ['RAG + MCP context', 'schemas · API specs · docs', 'db'], ['Technical Design Doc', 'ready in ~5 minutes', 'doc']] },
+    vis: { type: 'flow', nodes: [['User chat', 'plain-language request', 'chat'], ['Temporal parent workflow', 'FastAPI · PostgreSQL', 'wf'], ['3 child agent nodes', 'LangGraph + Gemini', 'agents'], ['RAG + MCP context', 'schemas · specs · docs', 'db'], ['Technical Design Doc', 'ready in ~5 minutes', 'doc']] },
     head: 'A production AI system that writes design documents',
     bullets: ['Built the backend (<b>FastAPI, PostgreSQL, Temporal</b>) and authored its HLD and LLD.', 'A Temporal parent workflow runs <b>3 child agent nodes</b>; a RAG-backed chat pulls context through a <b>context-retrieval MCP server</b>.', 'Cut design-document turnaround from <b>3 days to 5 minutes</b>; added <b>Langfuse + SigNoz</b> tracing so failed steps are quick to find.'],
     chips: ['Temporal', 'LangGraph', 'Gemini', 'MCP', 'RAG', 'Langfuse', 'SigNoz'] },
@@ -607,12 +607,12 @@ const XP = [
     bullets: ['Infers event schemas across <b>5 formats</b>: JSON/NDJSON, CSV, TSV, key-value and syslog.', 'Now the onboarding path for <b>200+ vendors</b>.', 'Cut onboarding from <b>5 days to 10 minutes</b>.'],
     chips: ['Python', 'Schema inference', 'ECS', 'Elasticsearch'] },
   { key: 'codegen', desc: 'Supervisor, analyzer, generator, reviewer and tester agents', icon: 'code', title: 'Code-generation agents', stat: '4 days → 15 min · 12 packages',
-    vis: { type: 'flow', nodes: [['Supervisor', 'plans the package', 'agents'], ['Analyzer', 'reads vendor docs + samples', 'eye'], ['Generator', 'writes pipelines + fields', 'code'], ['Reviewer', 'checks against Elastic rules', 'sc'], ['Tester', 'runs system tests', 'test']] },
+    vis: { type: 'flow', nodes: [['Supervisor', 'plans the package', 'agents'], ['Analyzer', 'reads docs + samples', 'eye'], ['Generator', 'writes pipelines + fields', 'code'], ['Reviewer', 'checks Elastic rules', 'sc'], ['Tester', 'runs system tests', 'test']] },
     head: '5 agents that author Elastic packages',
     bullets: ['Authored <b>5 agents</b> (supervisor, analyzer, generator, reviewer, tester) for an internal code-generation framework.', 'Cut Elastic package authoring from <b>4 days to 15 minutes</b> across <b>12 packages</b>.'],
     chips: ['LangGraph', 'Agents', 'Evals', 'Elastic packages'] },
   { key: 'ingest', desc: 'Collectors with pagination, rate limits and retries, mapped to ECS', icon: 'dl', title: 'Data collection in Go & Java', stat: 'APIs · syslog · AWS · GCP · Azure',
-    vis: { type: 'flow', nodes: [['Sources', 'vendor APIs · syslog · clouds', 'cloud'], ['Collectors', 'written in Go and Java', 'code'], ['Resilience', 'pagination · rate limits · retries', 'wf'], ['ECS mapping', 'raw logs → common schema', 'sc'], ['Elastic', 'searchable in Kibana', 'db']] },
+    vis: { type: 'flow', nodes: [['Sources', 'APIs · syslog · clouds', 'cloud'], ['Collectors', 'written in Go and Java', 'code'], ['Resilience', 'rate limits + retries', 'wf'], ['ECS mapping', 'raw logs → common schema', 'sc'], ['Elastic', 'searchable in Kibana', 'db']] },
     head: 'Collecting data from APIs, syslog and every major cloud',
     bullets: ['Built data collection in <b>Go</b> and <b>Java</b> from <b>vendor APIs</b>, <b>syslog</b> and the major clouds: <b>AWS S3/SQS</b>, <b>GCP Pub/Sub and Cloud Storage</b>, <b>Azure Event Hub</b>.', 'API collectors handle <b>pagination, rate limits and retries</b>, and map raw logs to <b>ECS</b>.'],
     chips: ['Go', 'Java', 'REST APIs', 'Syslog', 'AWS', 'GCP', 'Azure', 'ECS'] },
@@ -638,9 +638,9 @@ const ACH = [
 
 // ---------- hero ----------
 (function hero() {
-  const text = 'I build production-grade AI systems and the backend that powers them.', w = text.split(' '), hl = [2, 3, 4];
+  const text = 'I build production AI systems and the backend that powers them.', w = text.split(' '), hl = [2, 3, 4];
   $('headline').innerHTML = w.map((x, i) => `<span class="word" style="animation-delay:${200 + i * 50}ms${hl.includes(i) ? ';color:var(--accent)' : ''}">${x}</span>`).join('');
-  const roles = ['Builds multi-agent AI systems', 'Orchestrates workflows on Temporal', 'Builds data pipelines in Python and Go', 'Writes data collectors in Go and Java', 'Ships code to Elastic open source'], el = $('typed');
+  const roles = ['Builds multi-agent AI systems', 'Builds data pipelines in Python and Go', 'Ships code to Elastic open source'], el = $('typed');
   if (reduce) el.textContent = roles[0];
   else { let i = 0, c = 0, del = false; const step = () => { const r = roles[i];
     if (!del) { c++; if (c >= r.length) { del = true; el.textContent = r; return setTimeout(step, 1700); } }
@@ -674,7 +674,7 @@ function countTo(el, n, suf, ms) {
 // ---------- experience tabs ----------
 let flowTimer, xpIndex = 0, xpTimer;
 function flowSVG(nodes) {
-  const W = 236, H = 56, gap = 76, X = [14, 270], Ht = 10 + (nodes.length - 1) * gap + H + 10;
+  const W = 252, H = 56, gap = 76, X = [4, 264], Ht = 10 + (nodes.length - 1) * gap + H + 10;
   let out = '';
   const pos = nodes.map((n, i) => ({ x: X[i % 2], y: 10 + i * gap }));
   pos.slice(0, -1).forEach((p, i) => {
