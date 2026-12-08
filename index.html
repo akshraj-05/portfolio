@@ -305,6 +305,10 @@ h1{margin:0;font-size:clamp(38px,min(4.3vw,7.2vh),62px);line-height:1.04;letter-
 .contact{position:relative;overflow:hidden;text-align:center;padding:80px 0 84px;background:var(--bg2);transition:background .4s}
 .contact .lead{margin:14px auto 0}
 .contact .ctas{justify-content:center}
+/* same as the hero: keep the dot grid and spotlight from showing through the contact text */
+.contact .wrap{z-index:1}
+.contact .eyebrow,.contact .lead{position:relative;width:fit-content;margin-left:auto;margin-right:auto}
+.contact .eyebrow::before,.contact .lead::before{content:"";position:absolute;inset:-10px -26px;z-index:-1;border-radius:28px;background:var(--bg2);filter:blur(12px);opacity:.96;pointer-events:none}
 footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
